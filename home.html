@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<head>
+    <title>GLC House Points</title>
+    <meta charset="UTF-8">
+    <style>
+    @font-face {
+        font-family: Inter;
+        src: url('Inter-VariableFont_opsz,wght.ttf');
+    }
+        
+        body {
+            font-family: Inter;
+            margin: 0;
+        }
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 40px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 16px;
+        }
+
+        th {
+            background-color: #19766F;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #FAFAFA;
+        }
+
+        tr:hover {
+            background-color: #F1F8F5;
+            transition: 0.25s;
+        }
+
+        canvas {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        h1 {
+            text-align: center;
+        }
+
+        ul {
+            list-style-type: none;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 70vw;
+            padding: 0;
+            overflow: hidden;
+            background: #19766F;
+            border-radius: 35px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            height: 5vh;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+        }
+
+        ul li {
+            margin: 0 10px;
+
+        }
+
+        ul li a {
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+        }
+
+        ul li a::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 4px;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        ul li a:hover::after {
+            width: 60%;
+        }
+
+        ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        ul li img  {
+            height: 10vh;
+            
+            margin-left: 20%;
+            margin-right: 20%;
+        }
+
+        .logo {
+            margin-right: auto;
+            
+        }
+
+        .chart {
+            width: 70vw;
+            margin-right: auto;
+            margin-left: auto;
+            overflow: scroll;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+            width: 80%;
+            margin: auto;
+        }
+
+        .titleLogo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-right: auto;
+        }
+
+        ul li:first-child {
+            margin-right: auto;
+        }
+
+        .winner-card {
+            width: 60%;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 12px 12px 0 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            padding: 18px 24px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 600;
+            color: #19766F;
+        }
+
+
+        /* ---------- MOBILE RESPONSIVE ---------- */
+    @media (max-width: 700px) {
+
+        ul {
+            width: 95vw;
+            height: auto;
+            padding: 8px 12px;
+            border-radius: 16px;
+        }
+
+        ul li a {
+            padding: 8px 14px;
+            font-size: 14px;
+        }
+
+        .titleLogo {
+            font-size: 18px;
+        }
+
+        /* Stack navbar items vertically if extremely narrow */
+        @media (max-width: 450px) {
+            ul {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+
+            ul li:first-child {
+                margin-right: 0;
+            }
+        }
+
+        .chart {
+            width: 95vw;
+            padding: 18px;
+        }
+
+        canvas {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+        }
+
+        table {
+            width: 95vw;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 10px;
+        }
+    }
+
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0"></script>
+</head>
+<body>
+
+    <ul>
+        <li><a href="home.html" class="titleLogo">GLC House Points</a></li>
+        <li><a href="teachers.html">Edit Points</a></li>
+        <li><a href="admin.html">Admin</a></li>
+    </ul>
+    <br>
+    <br>
+    <div id="winnerCard" class="winner-card"></div>
+
+    <div class="chart">
+    <canvas id="myChart" style="width:100%;max-width:600px"></canvas>
+    </div>
+    <br>
+    <table>
+        <tr>
+            <th>House</th>
+            <th>Points</th>
+        </tr>
+        <tr>
+            <td>Orion</td>
+            <td>55</td>
+        </tr>
+        <tr>
+            <td>Antares</td>
+            <td>49</td>
+        </tr>
+        <tr>
+            <td>Pegasus</td>
+            <td>44</td>
+        </tr>
+        <tr>
+            <td>Phoenix</td>
+            <td>15</td>
+        </tr>
+    </table>
+
+
+    <script>
+        const xValues = ["Orion", "Antares", "Pegasus", "Phoenix"];
+        const yValues = [55, 49, 44, 15];
+        
+        // Determine winning house
+        const houses = ["Orion", "Antares", "Pegasus", "Phoenix"];
+        const points = [55, 49, 44, 15];
+
+        // find max house
+        const maxPoints = Math.max(...points);
+        const winner = houses[points.indexOf(maxPoints)];
+
+        // update card text
+        document.getElementById("winnerCard").innerHTML = `🏆 Current Leading House: <strong>${winner}</strong> (${maxPoints} points)`;
+
+        
+        
+        const barColors = [
+            '#78C39E', // mint green
+            '#F08080', // salmon red
+            '#F5D76E', // warm yellow
+            '#7FB3D5'  // muted blue
+        ];
+
+        const ctx = document.getElementById('myChart');
+
+        new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: xValues,
+            datasets: [{
+            backgroundColor: barColors,
+            data: yValues
+            }]
+        },
+        options: {
+            plugins: {
+            legend: {display: false},
+            title: {
+                display: false,
+                text: "GLC House Points",
+                font: {size: 16}
+            },
+            },
+            responsive: true,
+            maintainAspectRatio: false,
+            borderRadius: 6,
+            hoverBackgroundColor: "#00000020"
+        }
+        });
+    </script>
+</body>

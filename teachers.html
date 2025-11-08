@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Points - GLC House Points</title>
+    <meta charset="UTF-8">
+    <style>
+    @font-face {
+        font-family: Inter;
+        src: url('Inter-VariableFont_opsz,wght.ttf');
+    }
+
+    body {
+        font-family: Inter;
+        margin: 0;
+        background: #f5f5f5;
+    }
+
+    ul {
+        list-style-type: none;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 70vw;
+        padding: 0;
+        overflow: hidden;
+        background: #19766F;
+        border-radius: 35px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        height: 5vh;
+        box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    }
+
+    ul li {
+        margin: 0 10px;
+    }
+
+    ul li a {
+        color: #ffffff;
+        text-align: center;
+        padding: 10px 20px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 500;
+        position: relative;
+    }
+
+    ul li a::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 4px;
+        width: 0;
+        height: 2px;
+        background: white;
+        transition: 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    ul li a:hover::after {
+        width: 60%;
+    }
+
+    ul li a:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .titleLogo {
+        font-size: 24px;
+        font-weight: bold;
+        color: #ffffff;
+        margin-right: auto;
+    }
+
+    ul li:first-child {
+        margin-right: auto;
+    }
+
+    .edit-card {
+        width: 80vw;
+        margin: auto;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        padding: 24px;
+        text-align: center;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th, td {
+        padding: 14px 18px;
+        text-align: left;
+        font-size: 16px;
+    }
+
+    th {
+        background-color: #19766F;
+        font-weight: 600;
+        color: #ffffff;
+
+    }
+
+    th:first-child {
+        border-top-left-radius: 8px;
+    }
+    th:last-child {
+        border-top-right-radius: 8px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #FAFAFA;
+    }
+
+    tr:hover {
+        background-color: #F1F8F5;
+        transition: 0.25s;
+    }
+
+    input[type="text"], input[type="number"], select {
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 28px;
+        background-color: #19766F;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.25s;
+    }
+
+    button:hover {
+        background-color: #14594E;
+    }
+
+    @media (max-width: 700px) {
+        ul {
+            width: 95vw;
+            height: auto;
+            padding: 8px 12px;
+            border-radius: 16px;
+        }
+
+        ul li a {
+            padding: 8px 14px;
+            font-size: 14px;
+        }
+
+        .titleLogo {
+            font-size: 18px;
+        }
+
+        .edit-card {
+            width: 95vw;
+            padding: 18px;
+        }
+
+        table {
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 10px;
+        }
+    }
+    </style>
+</head>
+<body>
+    <ul>
+        <li><a href="home.html" class="titleLogo">GLC House Points</a></li>
+        <li><a href="teachers.html">Edit Points</a></li>
+        <li><a href="admin.html">Admin</a></li>
+    </ul>
+
+    <div class="edit-card">
+        <h2>Award/Subtract Points to a Student</h2>
+        <table>
+            <tr>
+                <th>Student Name</th>
+                <th>House</th>
+                <th>Points</th>
+                <th>Reason</th>
+            </tr>
+            <tr>
+                <td><input type="text" placeholder="Enter student name"></td>
+                <td><input type="text" value="Orion" disabled></td>
+                <td><input type="number" value="5"></td>
+                <td>
+                    <select>
+                        <option value="academic">Academic Achievement</option>
+                        <option value="sports">Sports</option>
+                        <option value="behaviour">Behaviour</option>
+                        <option value="extra">Extra Curricular</option>
+                    </select>
+                </td>
+            </tr>
+
+        </table>
+        <button>Submit Changes</button>
+    </div>
+</body>
+</html>
